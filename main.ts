@@ -25,8 +25,20 @@ function validateEntry(line: string): void {
       `entry line must be ${MIN_CHARS}-${MAX_CHARS} characters, got ${chars}`,
     );
   }
-  if (line.includes("\n") || line.includes("\r")) {
-    throw new Error("entry must be a single line");
+  if (line.includes("\n")) {
+    throw new Error(
+      "entry line must not contain a newline (\\n): the entry is exactly one line",
+    );
+  }
+  if (line.includes("\r")) {
+    throw new Error(
+      "entry line must not contain a carriage return (\\r): the entry is exactly one line",
+    );
+  }
+  if (line !== line.trim()) {
+    throw new Error(
+      "entry line must not have leading or trailing whitespace",
+    );
   }
 }
 
